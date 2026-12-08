@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TIME_CAPSULE // 2026-12-08</title>
+  <style>
+    :root {
+      /* Antistatic Lab / Low-Glare ESD Mat Palette */
+      --bg-void: #0d1012;
+      --bg-mat: #13171a;
+      --bg-card: #181d21;
+      --border-dim: #262e34;
+      --border-lit: #3c4a53;
+      --text-main: #cdd6dc;
+      --text-muted: #7b8a94;
+      --accent-moss: #7fa887;
+      --accent-amber: #d4a36a;
+      --accent-copper: #c47d64;
+      --accent-cyan: #76a5af;
+      --toolbar-clearance: 56px; /* Firefox Focus bottom bar buffer */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    /* Portrait viewport container locked to 100dvh */
+    .terminal-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      padding: 12px 12px calc(12px + var(--toolbar-clearance)) 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(127, 168, 135, 0.05), transparent 45%),
+        linear-gradient(180deg, var(--bg-mat) 0%, var(--bg-void) 100%);
+      border-left: 1px solid var(--border-dim);
+      border-right: 1px solid var(--border-dim);
+      position: relative;
+    }
+
+    /* Subtle low-glare scanline texture */
+    .terminal-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 10;
+    }
+
+    /* Top Telemetry Header */
+    .sys-bar {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .sys-id {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-moss);
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-moss);
+      box-shadow: 0 0 6px rgba(127, 168, 135, 0.6);
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .sys-meta {
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+    }
+
+    .sys-meta span b {
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    /* File Path & Tab Strip */
+    .file-header {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      background: rgba(24, 29, 33, 0.65);
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .file-path {
+      color: var(--accent-cyan);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-tag {
+      color: var(--accent-copper);
+      border: 1px solid rgba(196, 125, 100, 0.35);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Main Letter Buffer (No outer page scroll; fits cleanly in portrait) */
+    .letter-viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .letter-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .salutation {
+      color: var(--accent-amber);
+      font-weight: 600;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border-dim);
+      padding-bottom: 6px;
+    }
+
+    .salutation span.date-stamp {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 11px;
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--text-main);
+    }
+
+    .letter-body p {
+      text-align: left;
+    }
+
+    .hl-moss { color: var(--accent-moss); }
+    .hl-amber { color: var(--accent-amber); }
+    .hl-cyan { color: var(--accent-cyan); }
+
+    .signoff {
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--accent-moss);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: var(--accent-moss);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1.1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Bottom Status & Vector Seal */
+    .status-footer {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .telemetry-pills {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill b {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .pill.low-bat b {
+      color: var(--accent-copper);
+    }
+
+    /* Compact devices height adjustment */
+    @media (max-height: 700px) {
+      .letter-body {
+        font-size: 11.2px;
+        line-height: 1.38;
+        gap: 6px;
+      }
+      .letter-viewport {
+        padding: 9px 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal-shell" role="main" aria-label="Time Capsule Terminal">
+    <!-- Top Bar: Location & 12-Hour America/Phoenix Clock -->
+    <header class="sys-bar">
+      <div class="sys-id">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>PHX // TERMUX</span>
+      </div>
+      <div class="sys-meta">
+        <span>3:10 PM <b>MST</b></span>
+        <span>DEC 08, 2026</span>
+      </div>
+    </header>
+
+    <!-- File Buffer Header -->
+    <div class="file-header">
+      <span class="file-path">~/capsules/2026-12-08_future_self.txt</span>
+      <span class="file-tag">READ-ONLY</span>
+    </div>
+
+    <!-- Letter Content -->
+    <section class="letter-viewport">
+      <div>
+        <div class="salutation">
+          <span>&gt; Dear Future Kyle,</span>
+          <span class="date-stamp">EPOCH // NY2027</span>
+        </div>
+
+        <div class="letter-body">
+          <p>
+            I’m writing this from Downtown Phoenix on a Tuesday afternoon in December 2026, right at the tail end of a year spent wiring systems together from scratch—mostly on a Motorola screen in Termux, keeping the battery hovering below <span class="hl-amber">30%</span> while racing the clock against sundown.
+          </p>
+
+          <p>
+            Right now, everything is poised right before the New Year 2027 push. The pieces are all on the workbench: the <span class="hl-moss">KRYPTON-PAD</span> and <span class="hl-moss">Cosmic Fudge</span> pilot batches for Clack!PHX and HoneyBunHardware, the single-file <span class="hl-cyan">100dvh</span> eZines and storefronts for Glox and GolfDate, the Rust and Go pipelines gluing Gumroad, Patreon, and Zoho Books to GloxBot, and the M/W/F Classroom 500 sessions. You spent this year proving you don't need bloated build chains or heavy infrastructure to ship real hardware and crisp software—lean, portable, and completely on your own terms.
+          </p>
+
+          <p>
+            When you open this, take a breath and look at what actually shipped out into the world, and give yourself credit for the quiet, unglamorous work it took to connect every webhook, PCB trace, and layout rule. Don't forget why you started building this way: the joy of a clean single-file architecture, the tactile snap of a well-tuned switch, a good espresso pull from <span class="hl-amber">Press Coffee</span>, and the freedom of not being tied to a desk.
+          </p>
+
+          <p>
+            Protect your energy as you keep moving forward. Choose calm, steady remote work that keeps you curious rather than burned out. Step away from the terminal to walk <span class="hl-moss">Kitty</span>, catch a sunset without tracking remaining minutes on a dashboard, and remember you are never a sitting duck in some seaweed as long as you keep building, adapting, and showing up.
+          </p>
+        </div>
+      </div>
+
+      <div class="signoff">
+        <span>— Kyle (Dec 2026)<span class="cursor" aria-hidden="true"></span></span>
+        <svg width="46" height="14" viewBox="0 0 46 14" fill="none" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="45" height="13" rx="2" stroke="#3c4a53"/>
+          <circle cx="8" cy="7" r="2.2" fill="#7fa887"/>
+          <circle cx="16" cy="7" r="2.2" fill="#d4a36a"/>
+          <circle cx="24" cy="7" r="2.2" fill="#c47d64"/>
+          <line x1="30" y1="7" x2="41" y2="7" stroke="#76a5af" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bottom Telemetry Bar with Firefox Focus Clearance -->
+    <footer class="status-footer">
+      <div class="telemetry-pills">
+        <span class="pill low-bat">BAT <b>24%</b></span>
+        <span class="pill">SUNSET <b>-132m</b></span>
+      </div>
+      <span>UTF-8 // 100dvh</span>
+    </footer>
+  </main>
+</body>
+</html>
