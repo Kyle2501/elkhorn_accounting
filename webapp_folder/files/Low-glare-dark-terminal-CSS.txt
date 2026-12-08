@@ -1,0 +1,120 @@
+/* =========================================================
+   HB-ZINE-04 // Low-Glare Dark Terminal Spec Sheet CSS
+   ========================================================= */
+:root {
+  --bg-mat: #111312;          /* Low-glare ESD mat charcoal */
+  --bg-panel: #171a18;        /* Elevated spec card surface */
+  --bg-cell: #131614;         /* Recessed readout cell */
+  --border-crisp: #2d3430;    /* Hairline structural rule */
+  --border-accent: #4c5d54;   /* Highlighted frame edge */
+  --text-primary: #e4e8e3;    /* Soft chalk off-white (no halation) */
+  --text-muted: #98a39b;      /* Secondary body copy */
+  --label-amber: #d4a65a;     /* High-contrast monospace tag/dt */
+  --label-moss: #8fb89d;      /* Status / hardware net accent */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.zine-spec {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.875rem;
+  background-color: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-accent);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  line-height: 1.42;
+}
+
+.zine-spec *,
+.zine-spec *::before,
+.zine-spec *::after {
+  box-sizing: inherit;
+}
+
+/* Header bar with crisp bottom divider */
+.zine-spec__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.625rem;
+  margin-bottom: 0.625rem;
+  border-bottom: 1px solid var(--border-crisp);
+}
+
+.zine-spec__tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.125rem 0.4rem;
+  background-color: var(--bg-mat);
+  color: var(--label-amber);
+  border: 1px solid var(--border-crisp);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.zine-spec__head h2 {
+  margin: 0.15rem 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Concise technical overview */
+.zine-spec__summary {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+/* Crisp 1px hairlines via collapsed grid gap */
+.zine-spec__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background-color: var(--border-crisp);
+  border: 1px solid var(--border-crisp);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.zine-spec__grid > div {
+  padding: 0.5rem 0.6rem;
+  background-color: var(--bg-cell);
+}
+
+.zine-spec__grid dt {
+  margin: 0 0 0.2rem;
+  color: var(--label-amber);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.zine-spec__grid dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* Portrait mobile viewport (< 420px): stack cells cleanly */
+@media (max-width: 26.25rem) {
+  .zine-spec__grid {
+    grid-template-columns: 1fr;
+  }
+}
